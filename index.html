@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>אי-שוויון מרחבי בתוך מדינות | לומדה בגיאוגרפיה</title>
+    
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&family=Rubik:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Link to external stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- App Container -->
+    <div class="app-container">
+        
+        <!-- Mobile Header -->
+        <header class="mobile-header">
+            <button id="menu-toggle" class="icon-btn" aria-label="תפריט ניווט">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+            <h1 class="mobile-title">אי-שוויון מרחבי</h1>
+            <div class="mobile-progress-circle">
+                <svg viewBox="0 0 36 36" class="circular-chart">
+                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <path id="progress-circle-path" class="circle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                </svg>
+                <span id="mobile-progress-text">0%</span>
+            </div>
+        </header>
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="logo-icon"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path><path d="M2 12h20"></path></svg>
+                    <div>
+                        <h2>לומדת גיאוגרפיה</h2>
+                        <p>הפיתוח והתכנון המרחבי</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <ul>
+                    <li>
+                        <button class="nav-item active" data-target="intro" id="nav-intro">
+                            <span class="nav-num">1</span>
+                            <span class="nav-label">פתיח ומבוא</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="nav-item" data-target="core-periphery" id="nav-core-periphery">
+                            <span class="nav-num">2</span>
+                            <span class="nav-label">גלעין מול שוליים</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="nav-item" data-target="developed-developing" id="nav-developed-developing">
+                            <span class="nav-num">3</span>
+                            <span class="nav-label">מדינות מפותחות ומתפתחות</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="nav-item" data-target="causes-solutions" id="nav-causes-solutions">
+                            <span class="nav-num">4</span>
+                            <span class="nav-label">גורמים ופתרונות</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="nav-item" data-target="segregation" id="nav-segregation">
+                            <span class="nav-num">5</span>
+                            <span class="nav-label">בידול ואגלומרציה</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="nav-item" data-target="quiz" id="nav-quiz">
+                            <span class="nav-num">6</span>
+                            <span class="nav-label">שאלון תרגול</span>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+            
+            <!-- Progress Tracker -->
+            <div class="sidebar-progress">
+                <div class="progress-details">
+                    <span>התקדמות הלמידה</span>
+                    <span id="progress-percent">0%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div id="progress-bar-fill" class="progress-bar-fill" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Footer Teacher Intro -->
+            <div class="teacher-footer">
+                <div class="teacher-avatar">👨‍🏫</div>
+                <div class="teacher-bubble">
+                    <p class="teacher-quote">"מוכנים לחקור את הגלעין והשוליים?"</p>
+                    <p class="teacher-name">מורה לגיאוגרפיה</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Sidebar Overlay (Mobile) -->
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Dynamic Content Sections -->
+            <div class="content-wrapper">
+                
+                <!-- Chapter 1: Intro -->
+                <section id="section-intro" class="content-section active">
+                    <div class="hero-card">
+                        <span class="badge">פרק 1: מבוא</span>
+                        <h1>אי-שוויון מרחבי בתוך מדינות</h1>
+                        <p class="subtitle">לומדה אינטראקטיבית לחזרה על חומר הלימוד בגיאוגרפיה</p>
+                        <p class="author">כתיבה ועריכה מקורית: נדב שמגר | פיתוח לומדה: Antigravity</p>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="glass-card">
+                            <h3>מהו אי-שוויון מרחבי?</h3>
+                            <p>אי-שוויון מרחבי מתאר את <strong>קיומם של פערים והבדלים ברמת הפיתוח, התשתיות, איכות החיים וההזדמנויות בין אזורים שונים באותו מרחב גיאוגרפי</strong> (למשל בתוך שטח המדינה).</p>
+                            <p>כדי לדמיין זאת, חשבו על <strong>מאזניים לא מאוזנים</strong>: צד אחד (הגלעין) שוקל הרבה יותר ומושך אליו את מרבית המשאבים, בעוד הצד השני (השוליים) נותר קל ומקופח.</p>
+                            <div class="image-container-modern">
+                                <img src="assets/images/image3.png" alt="איור מאזניים להמחשת אי-שוויון">
+                                <span class="img-caption">איור המחשה: מאזניים לא מאוזנים המדגימים את מושג אי-השוויון.</span>
+                            </div>
+                        </div>
+
+                        <div class="glass-card">
+                            <h3>חקירת מקרה: המרחב של מצרים</h3>
+                            <p>שטח המדינה התחום בגבולותיה הוא <strong>סוג של מרחב</strong>. במצרים קיים אי-שוויון מרחבי קיצוני:</p>
+                            <ul>
+                                <li><strong>אזור נהר הנילוס והדלתא</strong> - מרכז החיים, הכלכלה, והשלטון (הגלעין).</li>
+                                <li><strong>אזורי המדבר הרחבים</strong> - דלילי אוכלוסין ותשתיות (השוליים/הפריפריה).</li>
+                            </ul>
+                            <div class="image-container-modern">
+                                <img src="assets/images/image19.jpg" alt="מפת מצרים לוויין מדגימה ריכוז בנילוס">
+                                <span class="img-caption">צילום לוויין של מצרים: ריכוז האורות והאוכלוסייה לאורך הנילוס מול המדבר החשוך.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card full-width bg-gradient-card">
+                        <h3>שאלות המפתח שלנו לפרק זה:</h3>
+                        <div class="questions-grid">
+                            <div class="question-box">
+                                <div class="q-icon">❓</div>
+                                <h4>האם קיים מצב של אי-שוויון מרחבי בתוך שטחן של מדינות מסוימות?</h4>
+                            </div>
+                            <div class="question-box">
+                                <div class="q-icon">❓</div>
+                                <h4>האם קיימים הבדלים בין אזור אחד של המדינה לאזור אחר?</h4>
+                            </div>
+                            <div class="question-box">
+                                <div class="q-icon">⚙️</div>
+                                <h4>מה גורם לקיומם של הבדלים אלו, וכיצד ניתן לצמצם אותם?</h4>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Chapter 2: Core & Periphery -->
+                <section id="section-core-periphery" class="content-section">
+                    <div class="section-header">
+                        <span class="badge">פרק 2: גלעין מול שוליים</span>
+                        <h2>חלוקת מרחב המדינה</h2>
+                        <p class="section-intro-text">לרוב, ניתן לחלק את שטחה של כל מדינה לשני סוגים עיקריים של אזורים:</p>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="concept-card core-card">
+                            <div class="card-icon">🏢</div>
+                            <h3>אזור הגלעין (מרכז)</h3>
+                            <p>אזור עירוני צפוף אוכלוסין שבו מתרכזת עיקר הפעילות הכלכלית, הפוליטית והתרבותית של המדינה. אזור הגלעין נחשב כמרכז המדינה.</p>
+                            <span class="more-info-tag">קרא עוד על מאפייני הגלעין למטה 👇</span>
+                        </div>
+                        <div class="concept-card periphery-card">
+                            <div class="card-icon">🌾</div>
+                            <h3>אזור השוליים (פריפריה)</h3>
+                            <p>אזור שאינו נכלל בתחום הגלעין הראשי או בתחום גלעיני המשנה של המדינה. אזורי השוליים הם דלילי אוכלוסין, והיקף הפעילות בהם קטן.</p>
+                            <span class="more-info-tag">קרא עוד על מאפייני השוליים למטה 👇</span>
+                        </div>
+                    </div>
+
+                    <!-- Egypt interactive example -->
+                    <div class="glass-card full-width">
+                        <h3>מקרה בוחן: חלוקת האזורים במרחב של מצרים</h3>
+                        <p>בואו נראה כיצד החלוקה הזו מיושמת בפועל במצרים:</p>
+                        <div class="egypt-comparison">
+                            <div class="egypt-map-container">
+                                <img src="assets/images/image14.jpg" alt="מפת מצרים - גלעין ושוליים" class="egypt-img">
+                                <div class="map-overlay-guide">לחצו על האזורים כדי לראות את ההבדל:</div>
+                            </div>
+                            <div class="egypt-details-box">
+                                <div class="tabs-btn-group">
+                                    <button class="tab-btn active" onclick="showEgyptDetail('core')">אזור הגלעין של מצרים</button>
+                                    <button class="tab-btn" onclick="showEgyptDetail('periphery')">אזור השוליים של מצרים</button>
+                                </div>
+                                <div id="egypt-detail-content" class="tab-content-panel">
+                                    <h4>אזור הגלעין של מצרים (קהיר ואזור הדלתא)</h4>
+                                    <p>הדלתא של הנילוס ועיר הבירה קהיר מהוות את הלב הפועם של מצרים. זהו אזור צפוף מאוד, שבו מרוכזים כל משרדי הממשלה, מרכזי העסקים הגדולים, האוניברסיטאות וחיי התרבות. הפיתוח כאן מהיר ביותר ומחירי הקרקע בשמיים.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Core/Periphery questions -->
+                    <div class="glass-card full-width border-indigo-glow">
+                        <h3>שתי שאלות מהותיות על גלעין ושוליים</h3>
+                        <div class="grid-2 text-align-right">
+                            <div class="q-a-interactive-card">
+                                <div class="qa-question">
+                                    <span class="qa-badge">שאלה 1</span>
+                                    <h4>האם אזור הגלעין (המרכז) של מדינה, חייב להיות במרכזה הפיזי של המדינה?</h4>
+                                </div>
+                                <button class="toggle-answer-btn" onclick="toggleAnswer(this)">חשוף תשובה 💡</button>
+                                <div class="qa-answer hidden">
+                                    <p><strong>לא!</strong> אזור הגלעין אינו חייב להיות במרכז הפיזי של המדינה. למשל, במצרים הגלעין נמצא בצפון (הדלתא), ובישראל הגלעין (גוש דן) ממוקם לאורך רצועת החוף המערבית.</p>
+                                </div>
+                            </div>
+                            <div class="q-a-interactive-card">
+                                <div class="qa-question">
+                                    <span class="qa-badge">שאלה 2</span>
+                                    <h4>האם יכול להיות יותר מאזור אחד של גלעין או אזור של שוליים בתוך השטח של המדינה?</h4>
+                                </div>
+                                <button class="toggle-answer-btn" onclick="toggleAnswer(this)">חשוף תשובה 💡</button>
+                                <div class="qa-answer hidden">
+                                    <p><strong>כן!</strong> ייתכן מצב בו למדינה יש יותר מאזור גלעין אחד (גלעין ראשי וגלעיני משנה) או מספר אזורי שוליים נפרדים. למשל, מדינה גדולה כמו ארצות הברית או גרמניה מחזיקה במספר מוקדי גלעין כלכליים ותרבותיים חזקים.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Comparison Tabs for Characteristics -->
+                    <div class="glass-card full-width">
+                        <h3>טבלת מאפיינים מקיפה: גלעין מול שוליים</h3>
+                        <p class="subtitle-text">לחצו על הלשוניות השונות כדי לחקור את תחומי אי-השוויון המרחבי:</p>
+                        
+                        <div class="comparison-tabs">
+                            <div class="tabs-list">
+                                <button class="comp-tab-btn active" data-tab="summary">📋 סיכום כללי</button>
+                                <button class="comp-tab-btn" data-tab="education">🎓 השכלה והכנסה</button>
+                                <button class="comp-tab-btn" data-tab="employment">💼 עיסוק ועיור</button>
+                            </div>
+                            
+                            <div class="comp-tab-content active" id="tab-summary">
+                                <div class="grid-2">
+                                    <div class="char-list core-bg">
+                                        <h4>🏢 מאפייני אזור הגלעין</h4>
+                                        <ul>
+                                            <li><strong>מוקד כלכלי:</strong> ריכוז עצום של מסחר, תעשייה מתקדמת ושירותים.</li>
+                                            <li><strong>מוקד כוח:</strong> מרכזי ממשל וקבלת החלטות פוליטיות.</li>
+                                            <li><strong>אופי עירוני:</strong> עיור מובהק, צפיפות אוכלוסין גבוהה ומחירי קרקע גבוהים.</li>
+                                            <li><strong>קצב פיתוח:</strong> מהיר ביותר ביחס לשוליים, עם נגישות תחבורתית וטכנולוגית גבוהה.</li>
+                                            <li><strong>חברה ותרבות:</strong> הטרוגניות חברתית ותרבותית רחבה, רמת חיים גבוהה.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="char-list periphery-bg">
+                                        <h4>🌾 מאפייני אזורי השוליים (פריפריה)</h4>
+                                        <ul>
+                                            <li><strong>כלכלה מסורתית:</strong> עיסוק נרחב בחקלאות ופחות בתעשייה מתקדמת ושירותים.</li>
+                                            <li><strong>כוח פוליטי:</strong> עוצמה פוליטית והשפעה נמוכה על קבלת ההחלטות.</li>
+                                            <li><strong>אופי האזור:</strong> צפיפות אוכלוסין נמוכה, שימור מסורות ומחירי קרקע נמוכים.</li>
+                                            <li><strong>קצב פיתוח:</strong> איטי, נגישות תחבורתית נמוכה ותנאים טבעיים/גיאוגרפיים קשים.</li>
+                                            <li><strong>חברה ודמוגרפיה:</strong> מאזן הגירה שלילי (צעירים מהגרים לגלעין), הכנסה ממוצעת ורמת חיים נמוכות.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="comp-tab-content" id="tab-education">
+                                <div class="field-comparison">
+                                    <div class="field-intro-images">
+                                        <div class="image-card-half">
+                                            <img src="assets/images/image17.jpg" alt="רמת השכלה גבוהה">
+                                            <span>השכלה בגלעין לעומת הפריפריה</span>
+                                        </div>
+                                        <div class="image-card-half">
+                                            <img src="assets/images/image9.jpg" alt="הכנסה ופערים">
+                                            <span>הבדלים בהכנסה הכלכלית</span>
+                                        </div>
+                                    </div>
+                                    <div class="comparison-details">
+                                        <h4>🎓 תחום ההשכלה וההכנסה</h4>
+                                        <p><strong>השכלה:</strong> באזור הגלעין מרוכזים מוסדות הלימוד המתקדמים, האוניברסיטאות ותקציבי החינוך הגבוהים. בפריפריה מוסדות הלימוד קטנים יותר, לעיתים חסרי תקציבים ונגישות, מה שיוצר פער השכלתי ניכר.</p>
+                                        <p><strong>הכנסה:</strong> ממוצע ההכנסה בגלעין גבוה משמעותית בשל ריכוז מקצועות ההייטק והפיננסים. בפריפריה ההכנסה הממוצעת נמוכה, ומשקי הבית מתבססים על שכר נמוך יותר.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="comp-tab-content" id="tab-employment">
+                                <div class="field-comparison">
+                                    <div class="field-intro-images">
+                                        <div class="image-card-half">
+                                            <img src="assets/images/image6.jpg" alt="תחומי עיסוק שונים">
+                                            <span>עיסוקים ותעסוקה</span>
+                                        </div>
+                                        <div class="image-card-half">
+                                            <img src="assets/images/image16.png" alt="עיור וצפיפות">
+                                            <span>עיור מול שוליים</span>
+                                        </div>
+                                    </div>
+                                    <div class="comparison-details">
+                                        <h4>💼 תחומי עיסוק ועיור</h4>
+                                        <p><strong>תחומי עיסוק:</strong> בעוד שבגלעין התעסוקה מתבססת על צווארון לבן, הייטק, פיננסים ושירותים מתקדמים (מגזר שלישוני ורביעי), בפריפריה הכלכלה נשענת על חקלאות, ייצור בסיסי ומפעלים מסורתיים (מגזר ראשוני ושניוני).</p>
+                                        <p><strong>עיור:</strong> אזור הגלעין מאופיין ברמת עיור גבוהה ביותר וצפיפות בנייה, בעוד אזורי השוליים משמרים אופי כפרי או עירוני דליל, לעיתים קרובים לאזורי הגבול.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Chapter 3: Developed vs Developing Countries -->
+                <section id="section-developed-developing" class="content-section">
+                    <div class="section-header">
+                        <span class="badge">פרק 3: השוואה בין סוגי מדינות</span>
+                        <h2>מדינות מפותחות מול מדינות מתפתחות</h2>
+                        <p class="section-intro-text">הערה חשובה: גם במדינות מתפתחות וגם במדינות מפותחות יש חלוקה ברורה בין גלעין לשוליים, אבל המאפיינים והפערים אינם זהים!</p>
+                    </div>
+
+                    <div class="glass-card full-width">
+                        <h3>מהם ההבדלים המרכזיים בפריפריה?</h3>
+                        <p class="subtitle-text">לחצו על כרטיסי ההשוואה כדי לראות את ההבדל בין המדינות במאפייני השוליים:</p>
+                        
+                        <div class="cards-interactive-comparison">
+                            <!-- Card 1 -->
+                            <div class="comp-box">
+                                <div class="comp-box-header">💸 רמת החיים בשוליים</div>
+                                <div class="comp-box-body">
+                                    <div class="side-dev">
+                                        <h5>מדינות מפותחות (Developed)</h5>
+                                        <p>רמת החיים יכולה להיות <strong>גבוהה מאוד גם באזורי השוליים</strong>. התשתיות מגיעות לכל מקום והממשלה תומכת ברשת ביטחון סוציאלית.</p>
+                                    </div>
+                                    <div class="side-undev">
+                                        <h5>מדינות מתפתחות / תת-מפותחות</h5>
+                                        <p>רמת החיים בשוליים <strong>נמוכה באופן קיצוני</strong> בהשוואה לגלעין. קיים עוני עמוק, מחסור במים זורמים, חשמל ושירותי רפואה בסיסיים.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 2 -->
+                            <div class="comp-box">
+                                <div class="comp-box-header">🚜 סוג החקלאות בשוליים</div>
+                                <div class="comp-box-body">
+                                    <div class="side-dev">
+                                        <h5>מדינות מפותחות (Developed)</h5>
+                                        <p>החקלאות בפריפריה היא <strong>חקלאות מודרנית</strong>: עתירת ידע, ממוכנת, מבוססת טכנולוגיה (חממות מחשב, השקיה אוטומטית) ומעסיקה מעט ידיים עובדות.</p>
+                                    </div>
+                                    <div class="side-undev">
+                                        <h5>מדינות מתפתחות / תת-מפותחות</h5>
+                                        <p>החקלאות בשוליים היא בעיקרה <strong>חקלאות מסורתית</strong>: עתירת עבודה ידנית, תלויה בגשמים, בעלת פריון נמוך ומיועדת בעיקר לקיום עצמי של המשפחה.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 3 -->
+                            <div class="comp-box">
+                                <div class="comp-box-header">🏭 מיקום מפעלי תעשייה</div>
+                                <div class="comp-box-body">
+                                    <div class="side-dev">
+                                        <h5>מדינות מפותחות (Developed)</h5>
+                                        <p>מפעלי תעשייה רבים (כולל הייטק וייצור מתקדם) ממוקמים <strong>דווקא באזורי השוליים</strong> בשל עלויות קרקע זולות וסבסוד ממשלתי.</p>
+                                    </div>
+                                    <div class="side-undev">
+                                        <h5>מדינות מתפתחות / תת-מפותחות</h5>
+                                        <p>רובם המוחלט של מפעלי התעשייה מרוכזים <strong>באזורי הגלעין בלבד</strong> בשל חוסר מוחלט בתשתיות חשמל ותחבורה בפריפריה.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Chapter 4: Causes & Solutions -->
+                <section id="section-causes-solutions" class="content-section">
+                    <div class="section-header">
+                        <span class="badge">פרק 4: מנגנונים ודרכי התמודדות</span>
+                        <h2>ממה נגרמים הפערים ומה ניתן לעשות?</h2>
+                    </div>
+
+                    <!-- Developed vs Developing Tabs for Causes/Solutions -->
+                    <div class="comparison-tabs">
+                        <div class="tabs-list">
+                            <button class="comp-tab-btn active" data-tab="developing-causes">🌍 מדינות מתפתחות ומעגל העוני</button>
+                            <button class="comp-tab-btn" data-tab="developed-causes">🏛️ מדינות מפותחות ופתרונותיהן</button>
+                        </div>
+
+                        <!-- Developing Countries & Cycle of Poverty -->
+                        <div class="comp-tab-content active" id="tab-developing-causes">
+                            <div class="glass-card full-width">
+                                <h3>הגורמים והפתרונות במדינות מתפתחות</h3>
+                                <p>במדינות מתפתחות, אי-השוויון המרחבי מונע על ידי <strong>מעגל העוני המרחבי</strong>. בואו נחקור את שלביו בצורה אינטראקטיבית:</p>
+                                
+                                <div class="cycle-interactive-container">
+                                    <div class="cycle-stages-list">
+                                        <div class="cycle-stage-item active" onclick="showCycleStage(1)">
+                                            <span class="stage-num">1</span>
+                                            <span class="stage-name">תחילת המעגל: ריבוי טבעי גבוה וחוסר השכלה</span>
+                                        </div>
+                                        <div class="cycle-stage-item" onclick="showCycleStage(2)">
+                                            <span class="stage-num">2</span>
+                                            <span class="stage-name">התוצאה: מחסור בקרקע וחיפוש אחר אלטרנטיבות</span>
+                                        </div>
+                                        <div class="cycle-stage-item" onclick="showCycleStage(3)">
+                                            <span class="stage-num">3</span>
+                                            <span class="stage-name">הגירה פנימית המונית לעיר הראשה (הגלעין)</span>
+                                        </div>
+                                        <div class="cycle-stage-item" onclick="showCycleStage(4)">
+                                            <span class="stage-num">4</span>
+                                            <span class="stage-name">פתרון: השקעות ממשלתיות ושבירת המעגל</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="cycle-stage-details" id="cycle-details-box">
+                                        <div class="image-container-modern-small">
+                                            <img src="assets/images/image10.png" alt="תחילת מעגל העוני" id="cycle-image">
+                                        </div>
+                                        <h4 id="cycle-title">שלב 1: תחילת מעגל העוני</h4>
+                                        <p id="cycle-desc">בפריפריה של המדינות המתפתחות (בעיקר בכפרים), הריבוי הטבעי גבוה מאוד. משפחות גדולות מתקשות לכלכל את עצמן. בנוסף, רמת החינוך וההשכלה נמוכה ביותר ואין גישה לבתי ספר איכותיים, מה שחוסם מוביליות חברתית.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Developed Countries Causes and Solutions -->
+                        <div class="comp-tab-content" id="tab-developed-causes">
+                            <div class="grid-2">
+                                <div class="glass-card">
+                                    <h3 class="color-warning">ממה נגרמים הפערים במדינות מפותחות?</h3>
+                                    <p>גם במדינות המפותחות והעשירות קיים אי-שוויון מרחבי, הנובע לרוב מפערי תקציב וסדרי עדיפויות של הממשלה:</p>
+                                    <ul class="styled-list">
+                                        <li>
+                                            <strong>חוסר השקעת משאבים בחינוך:</strong>
+                                            בתי הספר בפריפריה נהנים מפחות תקציבים, מחסור במורים מנוסים ותוכניות מתקדמות ביחס לגלעין.
+                                        </li>
+                                        <li>
+                                            <strong>חוסר השקעה בתשתיות:</strong>
+                                            מערכות תחבורה ציבורית מיושנות, פחות רכבות מהירות וכבישים פחות בטוחים המקשים על נסיעה למוקדי תעסוקה.
+                                        </li>
+                                        <li>
+                                            <strong>פערים בשירותי הרפואה:</strong>
+                                            מחסור בבתי חולים מרכזיים וברופאים מומחים בפריפריה, מה שמאלץ את התושבים לנסוע שעות לקבלת טיפול.
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="glass-card border-success-glow">
+                                    <h3 class="color-success">הפתרונות במדינות מפותחות</h3>
+                                    <p>למדינות מפותחות יש משאבים כלכליים ליישם פתרונות תשתיתיים ומיסויים מורכבים:</p>
+                                    <ul class="styled-list">
+                                        <li>
+                                            <strong>השקעת משאבים לפיתוח אזורי הפריפריה:</strong>
+                                            הקמת מוסדות אקדמיים, שירותי רפואה מתקדמים ותשתיות תחבורה מהירות (רכבות קליע וכבישים מהירים) לחיבור לגלעין.
+                                        </li>
+                                        <li>
+                                            <strong>הטבות ותמריצים כלכליים:</strong>
+                                            עידוד הגירה לפריפריה באמצעות הטבות מס לתושבים (הקלות במס הכנסה) וסבסוד מפעלי הייטק שיעברו לשם.
+                                        </li>
+                                        <li>
+                                            <strong>הקמת מוקדי תעסוקה וערים חדשות:</strong>
+                                            יצירת מוקדי משיכה אלטרנטיביים מחוץ לגלעין (כמו הקמת ערים מתוכננות היטב בפריפריה).
+                                        </li>
+                                        <li>
+                                            <strong>הוזלת עלויות הקרקע:</strong>
+                                            סבסוד רכישת דירות ומגרשים בפריפריה (פתרון יעיל רק במדינות מפותחות בעלות שוק נדל"ן מוסדר).
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Chapter 5: Segregation & Agglomeration -->
+                <section id="section-segregation" class="content-section">
+                    <div class="section-header">
+                        <span class="badge">פרק 5: מושגי יסוד ובידול</span>
+                        <h2>מושגים חשובים בגיאוגרפיה עירונית ומרחבית</h2>
+                        <p class="section-intro-text">בפרק זה נתמקד בשלושה מושגים קריטיים המופיעים במבחנים. העבירו את העכבר או לחצו על הכרטיסיות כדי להפוך אותן ולראות את ההסבר:</p>
+                    </div>
+
+                    <div class="flashcards-container">
+                        <!-- Flashcard 1 -->
+                        <div class="flashcard">
+                            <div class="flashcard-inner">
+                                <div class="flashcard-front">
+                                    <div class="flashcard-badge">מושג 1</div>
+                                    <h3>בידול מרחבי</h3>
+                                    <p class="flashcard-instruction">לחצו להיפוך 🔄</p>
+                                </div>
+                                <div class="flashcard-back">
+                                    <h4>בידול מרחבי (Spatial Segregation)</h4>
+                                    <p>מצב שבו קבוצת אנשים בעלי מאפיינים משותפים (כמו דת, מוצא אתני או מעמד סוציו-אקונומי) מתגוררת באזור מסוים, בנפרד מקבוצות אוכלוסייה אחרות.</p>
+                                    <p class="highlight-text"><strong>דוגמה:</strong> שכונות חרדיות סגורות או ריכוז של אוכלוסייה עשירה בשכונות יוקרה מגודרות.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Flashcard 2 -->
+                        <div class="flashcard">
+                            <div class="flashcard-inner">
+                                <div class="flashcard-front">
+                                    <div class="flashcard-badge">מושג 2</div>
+                                    <h3>בידול חברתי</h3>
+                                    <p class="flashcard-instruction">לחצו להיפוך 🔄</p>
+                                </div>
+                                <div class="flashcard-back">
+                                    <h4>בידול חברתי (Social Segregation)</h4>
+                                    <p>מצב שבו שתי קבוצות אוכלוסייה או יותר, השונות זו מזו במאפיינים חברתיים, חיות באותו אזור מגורים פיזי, אך <strong>אינן מקיימות ביניהן קשרים חברתיים</strong> או יחסי גומלין כלשהם.</p>
+                                    <p class="highlight-text">הן חולקות את המרחב אך מתנהלות בקווים מקבילים שאינם נפגשים.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Flashcard 3 -->
+                        <div class="flashcard">
+                            <div class="flashcard-inner">
+                                <div class="flashcard-front">
+                                    <div class="flashcard-badge">מושג 3</div>
+                                    <h3>אגלומרציה</h3>
+                                    <p class="flashcard-instruction">לחצו להיפוך 🔄</p>
+                                </div>
+                                <div class="flashcard-back">
+                                    <h4>אגלומרציה (Agglomeration)</h4>
+                                    <p>התקבצות מרחבית של אנשים, יישובים ופעילויות כלכליות, פוליטיות ותרבותיות לשם הפקת תועלת הדדית (Synergy).</p>
+                                    <p class="highlight-text"><strong>מדוע היא מסייעת לצמצום אי-השוויון?</strong> האגלומרציה משמשת כזרז פיתוח בפריפריה. היא מושכת מפעלים, תעשיות נלוות וכוח אדם, ובכך יוצרת "גלעין חדש" המפתח את הפריפריה כולה.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Single Area Inequality -->
+                    <div class="glass-card full-width bg-dark-glow">
+                        <h3>אי-שוויון בתוך אזור בודד</h3>
+                        <p>אי-שוויון מרחבי אינו מתקיים רק בין אזור גלעין רחוק לאזורי שוליים מרוחקים, אלא <strong>בתוך אותו אזור גיאוגרפי עצמו</strong>. למשל, בתוך מטרופולין אחד ניתן למצוא עושר קיצוני לצד עוני מרוד:</p>
+                        
+                        <div class="single-area-visual">
+                            <div class="single-area-text">
+                                <ul>
+                                    <li><strong>חפיפה מרחבית:</strong> אזור הגלעין מאכלס את רוב האוכלוסייה העשירה, אך קיימים בו גם כיסי עוני משמעותיים (כמו שכונות עוני וסלאמס בערי ענק).</li>
+                                    <li><strong>ניגודיות פיזית:</strong> בפריפריה קיימים גם יישובים אמידים ומועצות אזוריות עשירות לצד יישובים קטנים ודלי תקציב.</li>
+                                </ul>
+                            </div>
+                            <div class="single-area-images">
+                                <div class="image-box">
+                                    <img src="assets/images/image7.jpg" alt="ניגודיות בבנייה עירונית">
+                                    <span>ניגודיות חריפה בבנייה ובאופי המגורים</span>
+                                </div>
+                                <div class="image-box">
+                                    <img src="assets/images/image15.png" alt="שכונות עוני מול מגדלים">
+                                    <span>מעגל עוני לצד אזורים מפותחים</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Chapter 6: Quiz -->
+                <section id="section-quiz" class="content-section">
+                    <div class="section-header">
+                        <span class="badge">פרק 6: בחן את עצמך</span>
+                        <h2>שאלון תרגול אינטראקטיבי</h2>
+                        <p class="section-intro-text">ענו על 6 שאלות הסיכום מהמצגת ושאלת האתגר כדי לבדוק את רמת ההבנה שלכם ולקבל משוב מיידי ומפורט!</p>
+                    </div>
+
+                    <!-- Quiz Box -->
+                    <div class="quiz-container">
+                        <!-- Quiz Header Info -->
+                        <div class="quiz-progress-bar">
+                            <div class="quiz-progress-fill" id="quiz-progress-fill" style="width: 14.2%"></div>
+                        </div>
+                        <div class="quiz-meta-info">
+                            <span id="quiz-question-counter">שאלה 1 מתוך 7</span>
+                            <span id="quiz-score-counter">ניקוד: 0</span>
+                        </div>
+
+                        <!-- Active Question Card -->
+                        <div class="quiz-card" id="quiz-card">
+                            <div class="quiz-question-header">
+                                <span class="badge-question-type" id="quiz-question-type">שאלה פתוחה / השוואה</span>
+                                <h3 id="quiz-question-text">ערוך השוואה בין אזור גלעין ושוליים של מדינות מתפתחות באמצעות שלושה מאפיינים עיקריים והצע פתרון אפשרי לצמצום הפער הקיים בכל אחד מהמאפיינים שציינת.</h3>
+                            </div>
+                            
+                            <!-- Options Group (rendered dynamically via JS) -->
+                            <div class="quiz-options-group" id="quiz-options-group">
+                                <!-- Example Interactive Multiple Choice Options -->
+                            </div>
+
+                            <!-- User Input Area for Open/Reflective Questions -->
+                            <div class="quiz-open-response-area" id="quiz-open-response-area">
+                                <p class="textarea-label">כתבו את טיוטת התשובה שלכם כאן (כדי לבדוק את עצמכם):</p>
+                                <textarea id="quiz-user-input" rows="4" placeholder="רשמו את השוואתכם ואת הצעת הפתרון..."></textarea>
+                            </div>
+
+                            <!-- Quiz Controls -->
+                            <div class="quiz-action-bar">
+                                <button class="btn btn-secondary" id="quiz-show-answer-btn">הצג תשובה רשמית 📖</button>
+                                <button class="btn btn-primary" id="quiz-next-question-btn">השאלה הבאה ⬅️</button>
+                            </div>
+
+                            <!-- Teacher Feedback / Slide Answer Panel -->
+                            <div class="teacher-feedback-panel hidden" id="quiz-feedback-panel">
+                                <div class="teacher-avatar-small">👨‍🏫</div>
+                                <div class="feedback-content">
+                                    <h4>התשובה הרשמית מהמצגת:</h4>
+                                    <div id="quiz-official-answer-text">
+                                        <!-- Official answer table or text will be populated here -->
+                                    </div>
+                                    <div class="self-grading-buttons" id="self-grading-buttons">
+                                        <p>האם עניתם נכון? דרגו את עצמכם כדי לקבל את הניקוד:</p>
+                                        <button class="btn btn-success-small" onclick="gradeUserAnswer(true)">עניתי נכון! (+15 נקודות) 👍</button>
+                                        <button class="btn btn-danger-small" onclick="gradeUserAnswer(false)">טעיתי / רוצה לנסות שוב 👎</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Completed State (Hidden by default) -->
+                    <div class="quiz-completed-card hidden" id="quiz-completed-card">
+                        <div class="confetti-holder">🎉</div>
+                        <h2>כל הכבוד! סיימת את הלומדה בהצלחה!</h2>
+                        <p class="completed-score-text">הניקוד שקיבלת: <strong id="final-score">0</strong> מתוך 100</p>
+                        <p>סקרת את כל 37 השקפים של המצגת ולמדת על אי-שוויון מרחבי בתוך מדינות, גלעין מול שוליים, בידול חברתי ומרחבי ואגלומרציה.</p>
+                        
+                        <div class="teacher-final-remarks">
+                            👨‍🏫 "מצוין! כעת יש לכם את כל הידע הדרוש כדי להצליח בבחינה בגיאוגרפיה. זכרו תמיד לחשוב על מאזני הכוחות במרחב!"
+                        </div>
+                        
+                        <button class="btn btn-primary" onclick="restartQuiz()">להתחיל את התרגול מחדש 🔄</button>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Global Footer / Navigation Controls -->
+            <footer class="app-footer-controls">
+                <button class="btn btn-secondary-outline" id="prev-btn">⬅️ פרק הקודם</button>
+                <div class="footer-dots" id="footer-dots">
+                    <!-- Dots generated dynamically -->
+                </div>
+                <button class="btn btn-primary" id="next-btn">פרק הבא ➡️</button>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Link to external JS logic -->
+    <script src="app.js"></script>
+</body>
+</html>
